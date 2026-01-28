@@ -1,0 +1,41 @@
+const selects = ["phone1", "phone2", "phone3"];
+
+selects.forEach(id => {
+  const select = document.getElementById(id);
+  select.innerHTML = `<option value="">Selecione</option>`;
+  phones.forEach((p, i) => {
+    select.innerHTML += `<option value="${i}">${p.name}</option>`;
+  });
+});
+
+function compare() {
+  const chosen = selects
+    .map(id => document.getElementById(id).value)
+    .filter(v => v !== "");
+
+  if (chosen.length === 0) return;
+
+  let html = `<table><tr><th>Especificação</th>`;
+  chosen.forEach(i => html += `<th>${phones[i].name}</th>`);
+  html += `</tr>`;
+
+  const specs = ["screen", "chip", "camera", "battery", "weight"];
+  const labels = {
+    screen: "Tela",
+    chip: "Processador",
+    camera: "Câmera",
+    battery: "Bateria",
+    weight: "Peso"
+  };
+
+  specs.forEach(spec => {
+    html += `<tr><td>${labels[spec]}</td>`;
+    chosen.forEach(i => {
+      html += `<td>${phones[i][spec]}</td>`;
+    });
+    html += `</tr>`;
+  });
+
+  html += `</table>`;
+  document.getElementById("table-area").innerHTML = html;
+}
